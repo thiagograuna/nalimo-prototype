@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>JACQUEMUS — Prototype</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          offwhite: '#FBFBFA',
+          ink: '#000000'
+        },
+        fontFamily: {
+          sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif']
+        },
+        letterSpacing: {
+          widest2: '.25em'
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #FBFBFA; }
+  * { border-radius: 0 !important; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .fade-in { animation: fadeIn .4s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+
+  .shake { animation: shake .35s; }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+  }
+</style>
+</head>
+
+<body class="bg-offwhite text-black font-sans antialiased">
+
+<!-- ============ HEADER ============ -->
+<header class="fixed top-0 left-0 w-full z-40 bg-offwhite border-b border-black/10">
+  <div class="relative flex items-center justify-between h-16 px-4 md:px-8">
+
+    <!-- Left: hamburger (mobile) / nav links (desktop) -->
+    <div class="flex items-center gap-8">
+      <button id="menuBtn" onclick="openMenu()" class="md:hidden flex flex-col justify-center gap-[5px] w-5" aria-label="Menu">
+        <span class="block h-px w-full bg-black"></span>
+        <span class="block h-px w-full bg-black"></span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6">
+        <button onclick="showSection('home')" class="text-[11px] tracking-widest uppercase hover:opacity-50 transition">Home</button>
+        <button onclick="showSection('plp')" class="text-[11px] tracking-widest uppercase hover:opacity-50 transition">Shop</button>
+        <button onclick="showSection('plp')" class="text-[11px] tracking-widest uppercase hover:opacity-50 transition">Novidades</button>
+        <button onclick="showSection('plp')" class="text-[11px] tracking-widest uppercase hover:opacity-50 transition">Acessórios</button>
+      </nav>
+    </div>
+
+    <!-- Center: Logo -->
+    <button onclick="showSection('home')" class="absolute left-1/2 -translate-x-1/2 text-[15px] md:text-lg tracking-[0.35em] font-normal uppercase">
+      Jacquemus
+    </button>
+
+    <!-- Right: bag -->
+    <button onclick="openCart()" class="relative flex items-center" aria-label="Sacola">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.2">
+        <path d="M6 8h12l-1 13H7L6 8z"/>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+      </svg>
+      <span id="cartCount" class="absolute -top-2 -right-2 text-[9px] w-4 h-4 flex items-center justify-center bg-black text-white">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU OVERLAY ============ -->
+<div id="mobileMenu" class="hidden fixed inset-0 bg-offwhite z-50 flex flex-col">
+  <div class="flex items-center justify-between h-16 px-4 border-b border-black/10">
+    <span class="text-[15px] tracking-[0.35em] uppercase">Jacquemus</span>
+    <button onclick="closeMenu()" aria-label="Fechar menu" class="text-lg leading-none">&times;</button>
+  </div>
+  <nav class="flex flex-col gap-8 px-8 py-16">
+    <button onclick="showSection('home'); closeMenu()" class="text-left text-xs tracking-widest2 uppercase">Home</button>
+    <button onclick="showSection('plp'); closeMenu()" class="text-left text-xs tracking-widest2 uppercase">Shop All</button>
+    <button onclick="showSection('plp'); closeMenu()" class="text-left text-xs tracking-widest2 uppercase">Novidades</button>
+    <button onclick="showSection('plp'); closeMenu()" class="text-left text-xs tracking-widest2 uppercase">Vestuário</button>
+    <button onclick="showSection('plp'); closeMenu()" class="text-left text-xs tracking-widest2 uppercase">Acessórios</button>
+  </nav>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main class="pt-16">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="fade-in">
+
+    <!-- Hero banner -->
+    <div class="relative h-[70vh] md:h-[85vh] w-full overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1600&q=80" alt="Verão europeu" class="w-full h-full object-cover">
+      <div class="absolute inset-0 flex flex-col items-center justify-end pb-10 md:pb-16 text-center">
+        <p class="text-white text-[10px] md:text-xs tracking-widest2 uppercase mb-3">Coleção Verão</p>
+        <button onclick="showSection('plp')" class="text-white border border-white px-8 py-3 text-[10px] md:text-[11px] tracking-widest uppercase hover:bg-white hover:text-black transition">Comprar Agora</button>
+      </div>
+    </div>
+
+    <!-- Asymmetric grid: mobile feed / desktop 4-col grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-px bg-black/10 mt-px">
+
+      <!-- Lifestyle big -->
+      <div class="relative md:col-span-2 md:row-span-2 bg-offwhite group cursor-pointer" onclick="showSection('plp')">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" alt="Praia" class="w-full h-[60vh] md:h-full object-cover group-hover:opacity-90 transition">
+        <span class="absolute bottom-5 left-5 text-white text-[10px] tracking-widest2 uppercase">Le Splash</span>
+      </div>
+
+      <!-- Product on white 1 -->
+      <div class="relative bg-white flex items-center justify-center p-10 md:p-12 cursor-pointer" onclick="openProduct(1)">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="Bolsa Le Chiquito" class="max-h-56 object-contain">
+      </div>
+
+      <!-- Product on white 2 -->
+      <div class="relative bg-white flex items-center justify-center p-10 md:p-12 cursor-pointer" onclick="openProduct(4)">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Óculos de sol" class="max-h-56 object-contain">
+      </div>
+
+      <!-- Lifestyle portrait -->
+      <div class="relative bg-offwhite group cursor-pointer" onclick="showSection('plp')">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Look verão" class="w-full h-[50vh] md:h-full object-cover group-hover:opacity-90 transition">
+      </div>
+
+      <!-- Lifestyle wide -->
+      <div class="relative md:col-span-2 bg-offwhite group cursor-pointer" onclick="showSection('plp')">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80" alt="Guarda-sóis" class="w-full h-[45vh] md:h-72 object-cover group-hover:opacity-90 transition">
+        <span class="absolute bottom-5 left-5 text-white text-[10px] tracking-widest2 uppercase">La Plage</span>
+      </div>
+
+      <!-- Product on white 3 -->
+      <div class="relative bg-white flex items-center justify-center p-10 md:p-12 cursor-pointer" onclick="openProduct(6)">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Sandálias" class="max-h-56 object-contain">
+      </div>
+
+      <!-- Lifestyle portrait 2 -->
+      <div class="relative bg-offwhite group cursor-pointer" onclick="showSection('plp')">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Editorial" class="w-full h-[55vh] md:h-full object-cover group-hover:opacity-90 transition">
+      </div>
+
+    </div>
+
+    <!-- Editorial text block -->
+    <div class="max-w-md mx-auto text-center py-24 px-6">
+      <p class="text-[11px] tracking-widest2 uppercase leading-loose text-black/70">
+        Peças pensadas para o sol, para o vento e para o instante.
+        Uma coleção que veste a luz do Mediterrâneo.
+      </p>
+      <button onclick="showSection('plp')" class="mt-8 text-[11px] tracking-widest uppercase border-b border-black pb-1">Explorar Coleção</button>
+    </div>
+  </section>
+
+  <!-- ============ PLP ============ -->
+  <section id="plp" class="hidden">
+
+    <div class="px-4 md:px-8 pt-8 pb-4">
+      <h1 class="text-xs tracking-widest2 uppercase text-center mb-8">Coleção Verão — Todos os Produtos</h1>
+
+      <!-- Filters -->
+      <div class="flex items-center justify-center gap-6 border-t border-b border-black/10 py-4 overflow-x-auto no-scrollbar">
+        <button data-filter="all" onclick="filterProducts('all', this)" class="filter-btn text-[10px] tracking-widest uppercase whitespace-nowrap opacity-100">Tudo</button>
+        <button data-filter="roupas" onclick="filterProducts('roupas', this)" class="filter-btn text-[10px] tracking-widest uppercase whitespace-nowrap opacity-50">Vestuário</button>
+        <button data-filter="acessorios" onclick="filterProducts('acessorios', this)" class="filter-btn text-[10px] tracking-widest uppercase whitespace-nowrap opacity-50">Acessórios</button>
+        <button data-filter="calcados" onclick="filterProducts('calcados', this)" class="filter-btn text-[10px] tracking-widest uppercase whitespace-nowrap opacity-50">Calçados</button>
+      </div>
+    </div>
+
+    <div id="plpGrid" class="grid grid-cols-2 md:grid-cols-4 gap-px bg-black/10 px-px pb-px"></div>
+  </section>
+
+  <!-- ============ PDP ============ -->
+  <section id="pdp" class="hidden">
+    <div class="flex flex-col md:flex-row min-h-[calc(100vh-4rem)]">
+
+      <!-- Image -->
+      <div class="md:w-1/2 lg:w-3/5 bg-white">
+        <img id="pdpImage" src="" alt="" class="w-full h-[60vh] md:h-full object-cover">
+      </div>
+
+      <!-- Details -->
+      <div class="md:w-1/2 lg:w-2/5 flex flex-col justify-center px-6 md:px-16 py-12">
+        <button onclick="showSection('plp')" class="text-[10px] tracking-widest uppercase text-black/50 mb-8 text-left w-fit hover:text-black transition">&larr; Voltar</button>
+
+        <p id="pdpTag" class="text-[9px] tracking-widest uppercase text-black/50 mb-2"></p>
+        <h1 id="pdpName" class="text-sm tracking-widest2 uppercase mb-3"></h1>
+        <p id="pdpPrice" class="text-xs tracking-widest mb-8"></p>
+
+        <p id="pdpDescription" class="text-[11px] leading-relaxed italic text-black/70 mb-10 max-w-xs"></p>
+
+        <p class="text-[10px] tracking-widest uppercase mb-3">Tamanho</p>
+        <div id="pdpSizes" class="grid grid-cols-4 gap-2 mb-3 max-w-xs"></div>
+        <p id="pdpSizeWarning" class="hidden text-[10px] text-red-600 tracking-widest uppercase mb-6">Selecione um tamanho</p>
+
+        <button onclick="addToCart()" class="max-w-xs w-full border border-black bg-black text-white py-4 text-[11px] tracking-widest uppercase hover:bg-white hover:text-black transition mt-6">
+          Adicionar à Sacola
+        </button>
+
+        <p class="text-[10px] text-black/50 mt-8 max-w-xs leading-relaxed">Envio gratuito para todo o Brasil. Trocas em até 30 dias.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CART OVERLAY ============ -->
+<div id="cartOverlay" onclick="closeCart()" class="hidden fixed inset-0 bg-black/40 z-40 transition-opacity"></div>
+
+<!-- ============ CART PANEL ============ -->
+<aside id="cartPanel" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-offwhite z-50 border-l border-black flex flex-col translate-x-full transition-transform duration-500 ease-in-out">
+
+  <div class="flex items-center justify-between h-16 px-6 border-b border-black/10">
+    <span class="text-[11px] tracking-widest uppercase">Sacola (<span id="cartPanelCount">0</span>)</span>
+    <button onclick="closeCart()" class="text-lg leading-none" aria-label="Fechar sacola">&times;</button>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-6 no-scrollbar"></div>
+
+  <div id="cartEmpty" class="hidden flex-1 flex items-center justify-center px-6">
+    <p class="text-[11px] tracking-widest uppercase text-black/40">Sua sacola está vazia</p>
+  </div>
+
+  <div class="border-t border-black/10 px-6 py-6">
+    <div class="flex items-center justify-between text-[11px] tracking-widest uppercase mb-4">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">R$ 0,00</span>
+    </div>
+    <button onclick="checkout()" class="w-full border border-black bg-black text-white py-4 text-[11px] tracking-widest uppercase hover:bg-white hover:text-black transition">
+      Finalizar Compra
+    </button>
+    <button onclick="closeCart()" class="w-full text-center text-[10px] tracking-widest uppercase text-black/50 mt-4 hover:text-black transition">
+      Continuar Comprando
+    </button>
+  </div>
+</aside>
+
+<!-- ============ SCRIPT ============ -->
+<script>
+  // ---------- Data ----------
+  const products = [
+    { id: 1, name: "Le Chiquito Mini", price: 890, category: "acessorios", tag: "LOW STOCK",
+      image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=80",
+      description: "Uma bolsa que carrega o essencial e nada mais. Couro macio, silhueta escultural.",
+      sizes: ["ÚNICO"] },
+    { id: 2, name: "Camisa Le Bourdon", price: 1250, category: "roupas", tag: "",
+      image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=80",
+      description: "Linho leve, corte solto. Feita para dias longos sob o sol do Mediterrâneo.",
+      sizes: ["PP", "P", "M", "G"] },
+    { id: 3, name: "Vestido La Riviera", price: 1980, category: "roupas", tag: "LIMITED RUN",
+      image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=80",
+      description: "Caimento fluido, um só movimento do corpo até a barra. Peça exclusiva de temporada.",
+      sizes: ["P", "M", "G"] },
+    { id: 4, name: "Óculos Le Bambino", price: 690, category: "acessorios", tag: "",
+      image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=80",
+      description: "Armação minimalista, lente âmbar. Protege o olhar sem esconder a expressão.",
+      sizes: ["ÚNICO"] },
+    { id: 5, name: "Calça La Palma", price: 1450, category: "roupas", tag: "LOW STOCK",
+      image: "https://images.unsplash.com/photo-1470214204451-8a0c3f2c3939?auto=format&fit=crop&w=1000&q=80",
+      description: "Alfaiataria relaxada em algodão cru. Do ateliê direto para a areia.",
+      sizes: ["36", "38", "40", "42"] },
+    { id: 6, name: "Sandália Les Sabots", price: 990, category: "calcados", tag: "",
+      image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=80",
+      description: "Sola baixa, tira única. Um passo descalço, só que vestido.",
+      sizes: ["35", "36", "37", "38", "39"] },
+    { id: 7, name: "Top Le Maillot", price: 590, category: "roupas", tag: "LIMITED RUN",
+      image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80",
+      description: "Recorte mínimo, máximo efeito. Para o mar e para o que vem depois dele.",
+      sizes: ["PP", "P", "M"] },
+    { id: 8, name: "Chapéu Le Papier", price: 780, category: "acessorios", tag: "",
+      image: "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1000&q=80",
+      description: "Palha trançada à mão, aba larga. Sombra própria, em qualquer lugar.",
+      sizes: ["ÚNICO"] }
+  ];
+
+  let cart = [];
+  let currentProduct = null;
+  let selectedSize = null;
+
+  const fmt = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+
+  // ---------- Navigation ----------
+  function showSection(id) {
+    ['home', 'plp', 'pdp'].forEach(s => {
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+    if (id === 'plp' && document.getElementById('plpGrid').children.length === 0) {
+      renderPLP('all');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  function openMenu() { document.getElementById('mobileMenu').classList.remove('hidden'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.add('hidden'); }
+
+  // ---------- PLP ----------
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('opacity-100'));
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.add('opacity-50'));
+    btn.classList.remove('opacity-50');
+    btn.classList.add('opacity-100');
+    renderPLP(cat);
+  }
+
+  function renderPLP(cat) {
+    const grid = document.getElementById('plpGrid');
+    const list = cat === 'all' ? products : products.filter(p => p.category === cat);
+    grid.innerHTML = list.map(p => `
+      <div class="group relative bg-offwhite cursor-pointer overflow-hidden" onclick="openProduct(${p.id})">
+        <div class="relative aspect-[3/4] overflow-hidden bg-white">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          ${p.tag ? `<span class="absolute top-3 left-3 text-[9px] tracking-widest uppercase bg-offwhite px-2 py-1">${p.tag}</span>` : ''}
+
+          <div class="hidden md:flex absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition duration-300 bg-offwhite/95 border-t border-black/10 items-center justify-between px-3 py-3">
+            <span class="text-[10px] tracking-widest">${fmt(p.price)}</span>
+            <button onclick="event.stopPropagation(); quickAdd(${p.id})" class="text-[9px] tracking-widest uppercase border border-black px-3 py-2 hover:bg-black hover:text-white transition">Quick Add</button>
+          </div>
+        </div>
+        <div class="pt-3 pb-6 px-1">
+          <p class="text-[10px] tracking-widest uppercase">${p.name}</p>
+          <p class="text-[10px] tracking-widest text-black/60 mt-1 md:hidden">${fmt(p.price)}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function quickAdd(id) {
+    const p = products.find(x => x.id === id);
+    addItem(p, p.sizes[0]);
+    openCart();
+  }
+
+  // ---------- PDP ----------
+  function openProduct(id) {
+    currentProduct = products.find(p => p.id === id);
+    selectedSize = null;
+
+    document.getElementById('pdpImage').src = currentProduct.image;
+    document.getElementById('pdpImage').alt = currentProduct.name;
+    document.getElementById('pdpTag').textContent = currentProduct.tag || '';
+    document.getElementById('pdpName').textContent = currentProduct.name;
+    document.getElementById('pdpPrice').textContent = fmt(currentProduct.price);
+    document.getElementById('pdpDescription').textContent = currentProduct.description;
+    document.getElementById('pdpSizeWarning').classList.add('hidden');
+
+    document.getElementById('pdpSizes').innerHTML = currentProduct.sizes.map(s => `
+      <button onclick="selectSize('${s}', this)" class="size-btn border border-black text-[11px] py-3 text-center hover:bg-black hover:text-white transition">${s}</button>
+    `).join('');
+
+    showSection('pdp');
+  }
+
+  function selectSize(size, btn) {
+    selectedSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => {
+      b.classList.remove('bg-black', 'text-white');
+    });
+    btn.classList.add('bg-black', 'text-white');
+    document.getElementById('pdpSizeWarning').classList.add('hidden');
+  }
+
+  function addToCart() {
+    if (!selectedSize) {
+      const warn = document.getElementById('pdpSizeWarning');
+      warn.classList.remove('hidden');
+      warn.classList.add('shake');
+      setTimeout(() => warn.classList.remove('shake'), 350);
+      return;
+    }
+    addItem(currentProduct, selectedSize);
+    openCart();
+  }
+
+  function addItem(product, size) {
+    const existing = cart.find(i => i.id === product.id && i.size === size);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, size, qty: 1 });
+    }
+    renderCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  // ---------- Cart ----------
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    const empty = document.getElementById('cartEmpty');
+    const count = cart.reduce((sum, i) => sum + i.qty, 0);
+    const subtotal = cart.reduce((sum, i) => sum + i.qty * i.price, 0);
+
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartPanelCount').textContent = count;
+    document.getElementById('cartSubtotal').textContent = fmt(subtotal);
+
+    if (cart.length === 0) {
+      container.classList.add('hidden');
+      empty.classList.remove('hidden');
+      return;
+    }
+    container.classList.remove('hidden');
+    empty.classList.add('hidden');
+
+    container.innerHTML = cart.map((item, idx) => `
+      <div class="flex gap-4">
+        <div class="w-20 h-24 bg-white shrink-0">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+        </div>
+        <div class="flex-1 flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] tracking-widest uppercase">${item.name}</p>
+            <p class="text-[10px] text-black/50 mt-1">Tam. ${item.size} &middot; Qtd. ${item.qty}</p>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] tracking-widest">${fmt(item.price * item.qty)}</span>
+            <button onclick="removeItem(${idx})" class="text-[9px] tracking-widest uppercase text-black/40 hover:text-black transition">Remover</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openCart() {
+    document.getElementById('cartPanel').classList.remove('translate-x-full');
+    document.getElementById('cartOverlay').classList.remove('hidden');
+  }
+
+  function closeCart() {
+    document.getElementById('cartPanel').classList.add('translate-x-full');
+    document.getElementById('cartOverlay').classList.add('hidden');
+  }
+
+  function checkout() {
+    if (cart.length === 0) return;
+    alert('Protótipo — checkout não implementado.');
+  }
+
+  // ---------- Init ----------
+  renderPLP('all');
+  renderCart();
+</script>
+
+</body>
+</html>
